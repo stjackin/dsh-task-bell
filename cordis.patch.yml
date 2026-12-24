@@ -1,0 +1,30 @@
+# dsh-task-bell 默认配置层。
+#
+# 这个文件在 bundle 被 profile 挂载时自动应用（package.json 的
+# dsh.bundle.patch 指向这里）。insert 条目把插件挂载为 cordis 入口
+# `task-bell`，config 会作为第二个参数传给 index.js 的 apply(ctx, config)。
+#
+# ⚠ 想改配置请不要直接改这里（升级/学习时容易丢）——在你正在使用的 profile 自己的
+# cordis.patch.yml（桌面客户端是 C:\Users\<you>\.dsh\profiles\desktop\cordis.patch.yml）里
+# 按 id 覆盖，例如：
+#
+#   - id: task-bell
+#     config:
+#       enabled: true
+#       sound: 'D:/Music/my-bell.wav'
+#       cooldownMs: 1500
+#       includeSubagents: false
+#       commandName: bell
+#       dryRun: false
+#
+# 注意：patch 对 config 是【整体替换】而不是深合并——覆盖时必须写全所有键。
+- insert:
+    - id: task-bell
+      name: 'dsh-task-bell'
+      config:
+        enabled: true
+        sound: default
+        cooldownMs: 1000
+        includeSubagents: false
+        commandName: bell
+        dryRun: false

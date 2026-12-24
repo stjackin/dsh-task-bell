@@ -1,0 +1,46 @@
+{
+  "name": "dsh-task-bell",
+  "version": "0.2.0",
+  "description": "DSH bundle plugin: rings a bell when the main conversation's agent finishes a turn (task complete, awaiting your input)",
+  "type": "module",
+  "author": "stjackin",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stjackin/dsh-task-bell.git"
+  },
+  "homepage": "https://github.com/stjackin/dsh-task-bell#readme",
+  "bugs": {
+    "url": "https://github.com/stjackin/dsh-task-bell/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "cordis",
+    "deepseek-harness",
+    "bell",
+    "notification",
+    "sound"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    ".": "./index.js"
+  },
+  "scripts": {
+    "test": "node test/smoke.mjs",
+    "make-bell": "node scripts/make-bell-wav.mjs"
+  },
+  "files": [
+    "index.js",
+    "lib/",
+    "assets/",
+    "cordis.patch.yml"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
