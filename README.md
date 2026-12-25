@@ -108,7 +108,17 @@ node scripts/install.mjs --profile all --uninstall     # 从两个 profile 卸�
 改完代码**重启 DSH** 生效。手动安装等价于上面第 3–4 步；在 profile 目录跑
 `pnpm install` 会按 `link:` 依赖自动重建链接。
 
-> 发布到 npm 后也可以直接 `dsh plugin add dsh-task-bell`（无需本地源码）。
+> **免 clone 安装**（GitHub 直装，无需本地源码）：
+>
+> ```bash
+> dsh plugin add github:stjackin/dsh-task-bell
+> ```
+>
+> 或手动方式：`git clone https://github.com/stjackin/dsh-task-bell.git` 后
+> 把上面的插件目录换成 clone 出来的路径即可。
+>
+> npm 发布受新账号 staging 政策限制（bypass-2FA token 只能 stage 不能 publish），
+> 待政策稳定后再上架 `dsh plugin add dsh-task-bell`。
 
 ## 换铃声
 
